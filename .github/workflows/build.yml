@@ -1,0 +1,27 @@
+name: Build macOS AutoClicker
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Build & Package AutoClicker.app
+        run: |
+          chmod +x scripts/package_app.sh
+          ./scripts/package_app.sh
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoClicker-macOS
+          path: dist/AutoClicker-macOS.zip
